@@ -7,9 +7,6 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "declaration": true,
-    "composite": true,
-    "declarationMap": true,
-    "ignoreDeprecations": "6.0"
+    "declaration": true
   }
 }
