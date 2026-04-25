@@ -2,7 +2,7 @@
 
 > **Pluggable session backends so MCP servers can scale horizontally.**
 
-MCP's Streamable HTTP transport is stateful — each session is tied to a server instance. This fights load balancers. Scaling an MCP server typically means writing custom Redis plumbing. `mcp-session-store` solves this by shipping battle-tested session backends with encryption, distributed locks, and pub/sub.
+MCP's Streamable HTTP transport is stateful each session is tied to a server instance. This fights load balancers. Scaling an MCP server typically means writing custom Redis plumbing. `mcp-session-store` solves this by shipping battle-tested session backends with encryption, distributed locks, and pub/sub.
 
 ## Installation
 
