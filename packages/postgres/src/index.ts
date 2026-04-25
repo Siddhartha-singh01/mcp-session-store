@@ -14,6 +14,11 @@ export class PostgresSessionBackend implements SessionStoreBackend {
   constructor(options: PostgresBackendOptions) {
     this.pool = options.pool;
     this.tableName = options.tableName || 'mcp_sessions';
+
+    // Validate table name to prevent SQL injection
+    if (!/^[a-zA-Z_][a-zA-Z0-9_.]*$/.test(this.tableName)) {
+      throw new Error(`Invalid table name: "${this.tableName}". Only alphanumeric, underscores, and dots are allowed.`);
+    }
   }
 
   async init() {

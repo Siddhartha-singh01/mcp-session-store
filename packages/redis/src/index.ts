@@ -1,14 +1,15 @@
 import type { SessionStoreBackend, SessionState } from '@siddharthasingh/mcp-session-store';
+import type { Redis as RedisType } from 'ioredis';
 import Redis from 'ioredis';
 
 export interface RedisBackendOptions {
-  client: Redis;
+  client: RedisType;
   prefix?: string;
 }
 
 export class RedisSessionBackend implements SessionStoreBackend {
-  private client: Redis;
-  private subClient?: Redis;
+  private client: RedisType;
+  private subClient?: RedisType;
   private prefix: string;
   private subscriptions = new Map<string, Set<(event: any) => void>>();
 
